@@ -134,10 +134,17 @@
 
   @media (max-width:880px){
     .hero .wrap,.grid3,.steps,.plans{grid-template-columns:1fr}
-    .nav-links{display:none}
-    .stack{height:340px}
+    nav .wrap{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:6px}
+    .nav-links{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;font-size:14px;-webkit-overflow-scrolling:touch}
+    .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+    .stack{height:340px;overflow:hidden}
     .plan.pop{order:-1}
   }
+  /* a11y: contrast (WCAG AA) on light backgrounds */
+  .fc .art{color:#94671f}
+  .plan li.off,.off{color:#6b6e66}
+  .plan .badge{background:#8a5f1c}
+  footer .wrap span{opacity:1 !important;color:#676a63}
 </style>
 </head>
 <body>
@@ -182,7 +189,7 @@
         <div style="font-size:13px;color:var(--muted)">Pl. die Wohnungen</div>
         <div class="ex">„Ich suche eine Wohnung in Ludwigshafen.“</div>
         <div class="arw ar">شَقَّة</div>
-        <button class="play" title="Audio (Demo)">▶</button>
+        <button class="play" tabindex="-1" title="Audio (Demo)">▶</button>
       </div>
     </div>
   </div>
@@ -225,7 +232,7 @@
       <h2>Einmal zahlen. Für immer behalten.</h2>
       <p>Faire Einmalpreise statt Abo. 14 Tage Geld-zurück-Garantie.</p>
     </div>
-    <div class="toggle" role="tablist">
+    <div class="toggle" role="group" aria-label="Währung">
       <button class="on" data-cur="eur">EUR €</button>
       <button data-cur="egp">EGP ج.م</button>
     </div>
